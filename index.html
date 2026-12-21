@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffeeshop NKWH - Ngopi Santai, Pesan Online</title>
+    <meta name="description" content="Coffeeshop NKWH. Lihat menu, jam buka dan pesan langsung lewat situs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">☕ NKWH</a>
+            <div class="nav-links">
+                <a href="#menu-section">Menu</a>
+                <a href="#info">Tentang</a>
+                <button class="btn-cart" id="btnCartMobile" onclick="toggleCart()">
+                    🛒 <span class="badge" id="badgeNav">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-sub">EST. 2024</p>
+            <h1>Coffeeshop<br>NKWH</h1>
+            <p class="hero-desc">Ngopi santai, pesan langsung dari sini</p>
+            <a href="#menu-section" class="btn-hero">Lihat Menu ↓</a>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+        <!-- MENU SECTION -->
+        <section id="menu-section">
+            <div class="section-header">
+                <h2>Menu Kami</h2>
+                <p>Pilih favoritmu dan langsung pesan</p>
+            </div>
+
+            <!-- FILTER -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-cat="semua">Semua</button>
+                <button class="filter-btn" data-cat="kopi">☕ Kopi</button>
+                <button class="filter-btn" data-cat="nonkopi">🍵 Non-Kopi</button>
+                <button class="filter-btn" data-cat="makanan">🍽️ Makanan</button>
+            </div>
+
+            <div class="menu" id="menu"></div>
+        </section>
+
+        <!-- KERANJANG SIDEBAR -->
+        <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+        <aside class="keranjang" id="keranjang">
+            <div class="cart-header">
+                <h2>🛒 Pesanan Anda</h2>
+                <button class="btn-close-cart" onclick="toggleCart()">✕</button>
+            </div>
+            <div class="cart-body">
+                <div id="isiKeranjang"><p class="kosong">Belum ada pesanan.</p></div>
+                <div class="total">
+                    <span>Total</span>
+                    <span id="total">Rp0</span>
+                </div>
+
+                <form id="formPesan">
+                    <input type="text" id="nama" placeholder="Nama kamu" required>
+                    <input type="tel" id="hp" placeholder="No. HP / WhatsApp" required>
+                    <select id="metode">
+                        <option value="Ambil di kedai">🏪 Ambil di kedai</option>
+                        <option value="Antar ke alamat">🛵 Antar ke alamat</option>
+                    </select>
+                    <textarea id="alamat" rows="2" placeholder="Alamat lengkap" hidden></textarea>
+                    <textarea id="catatan" rows="2" placeholder="Catatan (opsional), mis. kurang manis"></textarea>
+                    <button type="submit" id="tombolPesan" class="btn-pesan" disabled>
+                        Kirim Pesanan
+                    </button>
+                </form>
+            </div>
+        </aside>
+    </main>
+
+    <!-- INFO -->
+    <section class="info" id="info">
+        <div class="info-cards">
+            <div class="info-card">
+                <span class="info-icon">📍</span>
+                <h3>Lokasi</h3>
+                <p>Jl. Contoh No. 123<br>Banjarmasin, Kalsel</p>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">🕐</span>
+                <h3>Jam Buka</h3>
+                <p>Senin – Sabtu: 08.00 – 22.00<br>Minggu: 15.00 – 22.00</p>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">📱</span>
+                <h3>Kontak</h3>
+                <p>WhatsApp<br>0812-3456-7890</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; <span id="tahun"></span> Coffeeshop NKWH &mdash; All rights reserved</p>
+    </footer>
+
+    <!-- FLOATING CART BUTTON (MOBILE) -->
+    <button class="fab-cart" id="fabCart" onclick="toggleCart()">
+        🛒 <span class="badge" id="badgeFab">0</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
